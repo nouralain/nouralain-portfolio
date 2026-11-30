@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: site.title,
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
-  keywords: ["Full-Stack Developer", "Next.js", "TypeScript", "Node.js", "Cairo", "Freelance"],
+  keywords: ["Full-Stack Developer", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma", "SQL", "Cairo", "Freelance"],
   openGraph: {
     title: site.title,
     description: site.description,

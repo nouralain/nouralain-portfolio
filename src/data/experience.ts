@@ -14,7 +14,7 @@ export const experience: Role[] = [
     dates: "May 2026 – Present",
     bullets: [
       "Built and shipped the company's marketing website with Next.js, Shadcn UI and Server Actions, plus a contact pipeline using Resend, React Hook Form and Zod.",
-      "Designed and built a full-stack survey and rewards platform with four role-based portals (Admin, Respondent, Medical Respondent, Client) using Next.js, TypeScript and Convex.",
+      "Designed and built a full-stack survey and rewards platform with six role-based portals (Admin, Client, Accountant, Respondent, Medical Respondent, Moderator) using Next.js, TypeScript and Convex.",
       "Implemented Clerk authentication and a typed status-return pattern for business logic across Convex queries and mutations.",
     ],
     tags: ["Next.js", "TypeScript", "Convex", "Clerk", "Shadcn", "Zod"],

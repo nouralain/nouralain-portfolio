@@ -66,7 +66,9 @@ Animations: sections fade and slide up on scroll (Framer Motion `whileInView`, o
 
 I'm Nour Al-Ein, a full-stack developer from Cairo who turns ideas into complete, production-ready web products, from the database to the last hover state.
 
-I work mostly with Next.js, TypeScript and Node.js, and I enjoy the parts many developers skip: clean data flow, solid authentication, and interfaces that feel fast. Recently I've been building SaaS platforms as a freelancer, including a market research platform with four role-based portals and business websites powered by a CMS.
+I work across the whole stack, mostly with Next.js and TypeScript on the front end, and Node.js with SQL databases like PostgreSQL (through Prisma) on the back end. I enjoy the parts many developers skip: clean data flow, solid authentication, and interfaces that feel fast. Whether it's a SaaS platform, a business website, an online store or a custom API, I take it from first idea to launch and build it to be easy to grow and maintain.
+
+(Keep the About text general: don't mention specific projects, so new clients see a broad skill set.)
 
 Outside of code, you'll find me gaming, making graphic designs, or exploring new places.
 
@@ -96,7 +98,7 @@ Screenshots: take fresh screenshots of each live demo (desktop, 16:10) and save 
 
 1. **Freelance Full-Stack Developer, In Light Consumer Insights** (May 2026 – Present)
    - Built and shipped the company's marketing website with Next.js, Shadcn UI and Server Actions, plus a contact pipeline using Resend, React Hook Form and Zod.
-   - Designed and built a full-stack survey and rewards platform with four role-based portals (Admin, Respondent, Medical Respondent, Client) using Next.js, TypeScript and Convex.
+   - Designed and built a full-stack survey and rewards platform with six role-based portals (Admin, Client, Accountant, Respondent, Medical Respondent, Moderator) using Next.js, TypeScript and Convex.
    - Implemented Clerk authentication and a typed status-return pattern for business logic across Convex queries and mutations.
    - Tags: Next.js, TypeScript, Convex, Clerk, Shadcn, Zod
 2. **Freelance Full-Stack Developer, Afaq (Exhibitions and Events)** (June 2026 – July 2026)
@@ -113,10 +115,12 @@ Screenshots: take fresh screenshots of each live demo (desktop, 16:10) and save 
 ### Skills (for the folders)
 
 - **Frontend:** JavaScript, TypeScript, React.js, Next.js, Redux, TanStack Query, Tailwind CSS, Bootstrap, Material UI, Shadcn, Zod
-- **Backend and database:** Node.js, Express.js, MongoDB, PostgreSQL, Prisma, Convex, GraphQL, Redis, Auth.js, Clerk, OAuth2, Sanity
+- **Backend and database:** Node.js, Express.js, MongoDB, PostgreSQL, SQL, Prisma, Convex, GraphQL, Redis, Auth.js, Clerk, OAuth2, Sanity
 - **Tools and DevOps:** Git, Docker, CI/CD, Vitest, Postman, Sentry, VS Code, Cursor
 
-Hero core-stack icons: Next.js, TypeScript, React, Node.js, MongoDB, Tailwind CSS.
+Hero core-stack icons: Next.js, TypeScript, React, Node.js, PostgreSQL, Prisma, MongoDB, Tailwind CSS.
+
+Whenever Node.js is mentioned as the backend, also mention PostgreSQL / Prisma / SQL (Nour works with SQL databases, not only Node).
 
 ## Conventions
 
