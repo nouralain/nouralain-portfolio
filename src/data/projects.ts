@@ -20,9 +20,17 @@ export const projects: Project[] = [
     title: "In Light",
     slug: "inlight",
     description:
-      "Market research platform powering MENA's first proprietary online consumer panel, with four role-based portals (Admin, Client, Consumer, Medical).",
+      "Market research platform powering MENA's first proprietary online consumer panel, with six role-based portals (Admin, Client, Accountant, Respondent, Medical Respondent, Moderator).",
     tags: ["Next.js", "TypeScript", "Convex", "Clerk", "Tailwind CSS", "Shadcn", "Zod"],
     demo: "https://www.in-light.tech/",
+  },
+  {
+    title: "Egypt LogiTech Expo",
+    slug: "logitech",
+    description:
+      "Website for Egypt's international warehousing, cold chain and logistics exhibition, with stand booking, visitor registration, and buyers' program applications stored in PostgreSQL.",
+    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Tailwind CSS", "Shadcn"],
+    demo: "https://logitech-eta.vercel.app/",
   },
   {
     title: "Cartify",
