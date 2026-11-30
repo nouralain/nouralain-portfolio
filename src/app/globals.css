@@ -15,8 +15,10 @@
   --on-accent: #ffffff;
 
   /* Hero backdrop */
-  --glow-strength: 35%;
+  --glow-strength: 30%;
   --grain-opacity: 0.09;
+  --dot-strength: 30%;
+  --spot-size: 620px;
 
   /* GitHub calendar scale (light) */
   --gh-0: #ebe4d8;
@@ -39,8 +41,9 @@
   --border: #2a282c;
   --on-accent: #ffffff;
 
-  --glow-strength: 75%;
+  --glow-strength: 55%;
   --grain-opacity: 0.14;
+  --dot-strength: 28%;
 
   --gh-0: #232126;
   --gh-1: #4a1a26;
@@ -129,33 +132,27 @@ html.theme-transition *::after {
   /* fade the whole layer out at the bottom so it blends into the next section */
   mask-image: linear-gradient(to bottom, #000 65%, transparent);
 }
-.hero-glow {
-  border-radius: 9999px;
+/* --mx / --my are set by HeroBackground from the pointer position. */
+.hero-spotlight {
   background: radial-gradient(
-    circle,
+    var(--spot-size) circle at var(--mx, 75%) var(--my, 45%),
     color-mix(in srgb, var(--accent) var(--glow-strength), transparent) 0%,
-    color-mix(in srgb, var(--accent) calc(var(--glow-strength) * 0.45), transparent) 35%,
+    color-mix(in srgb, var(--accent) calc(var(--glow-strength) * 0.35), transparent) 40%,
     transparent 70%
   );
-  filter: blur(60px);
-  will-change: transform;
 }
-.hero-glow-a {
-  animation: hero-drift-a 18s ease-in-out infinite alternate;
-}
-.hero-glow-b {
-  opacity: 0.7;
-  animation: hero-drift-b 22s ease-in-out infinite alternate;
-}
-@keyframes hero-drift-a {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-6%, 8%) scale(1.08); }
-  100% { transform: translate(4%, -4%) scale(0.96); }
-}
-@keyframes hero-drift-b {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(8%, -6%) scale(1.1); }
-  100% { transform: translate(-4%, 5%) scale(0.95); }
+/* Dot grid, only visible inside the spotlight */
+.hero-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) var(--dot-strength), transparent) 1px,
+    transparent 1.6px
+  );
+  background-size: 26px 26px;
+  mask-image: radial-gradient(
+    calc(var(--spot-size) * 0.6) circle at var(--mx, 75%) var(--my, 45%),
+    #000 0%,
+    transparent 70%
+  );
 }
 .hero-grain {
   opacity: var(--grain-opacity);
