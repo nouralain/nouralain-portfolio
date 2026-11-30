@@ -18,7 +18,7 @@
   --glow-strength: 30%;
   --grain-opacity: 0.09;
   --dot-strength: 30%;
-  --spot-size: 620px;
+  --spot-size: clamp(240px, 48vw, 620px); /* shrinks with the screen width */
 
   /* GitHub calendar scale (light) */
   --gh-0: #ebe4d8;

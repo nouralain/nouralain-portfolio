@@ -126,3 +126,13 @@ Hero core-stack icons: Next.js, TypeScript, React, Node.js, MongoDB, Tailwind CS
 - Accessibility: semantic headings, alt text, visible focus states, `aria-label` on icon-only buttons, good contrast in both themes.
 - Metadata: title "Nour Al-Ein | Full-Stack Developer", description, Open Graph image, favicon.
 - Run `npm run lint` and `npm run build` before calling any task done.
+
+## Git workflow
+
+- Make each new design change or experiment on its own branch, never directly on `main`.
+- Do not merge into `main` until the user explicitly says so.
+- After merging, switch the working copy to `main` and push it so GitHub stays in sync.
+
+## Suggesting skills
+
+The user is still learning when a skill is useful. Whenever you notice a multi-step procedure the user is likely to repeat (for example: creating a design variant on a branch, screenshotting and comparing versions, deploying, adding a new project to the portfolio), say so right away in your reply, e.g. "This could be a skill:", explaining in one or two lines what the skill would do and why it would help. Offer to create it, but don't create it without approval.
