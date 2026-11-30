@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by next-themes' `class="dark"` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7f3ec;
+  --surface: #fffdf9;
+  --foreground: #1c1a17;
+  --muted: #6b6358;
+  --accent: #7b1e32;
+  --accent-soft: #7b1e32;
+  --secondary: #6b5e4a;
+  --border: #e6ded1;
+  --on-accent: #ffffff;
+
+  /* Hero backdrop */
+  --glow-strength: 35%;
+  --grain-opacity: 0.09;
+
+  /* GitHub calendar scale (light) */
+  --gh-0: #ebe4d8;
+  --gh-1: #e2b3bd;
+  --gh-2: #c46a7e;
+  --gh-3: #9c3550;
+  --gh-4: #7b1e32;
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #111012;
+  --surface: #1b1a1d;
+  --foreground: #f2eee8;
+  --muted: #a39c92;
+  --accent: #b32a47;
+  --accent-soft: #d96a82;
+  --secondary: #d8cbb5;
+  --border: #2a282c;
+  --on-accent: #ffffff;
+
+  --glow-strength: 75%;
+  --grain-opacity: 0.14;
+
+  --gh-0: #232126;
+  --gh-1: #4a1a26;
+  --gh-2: #7b1e32;
+  --gh-3: #b32a47;
+  --gh-4: #d96a82;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-secondary: var(--secondary);
+  --color-border: var(--border);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Smooth theme switch: only while toggling (class added by ThemeToggle). */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease,
+    fill 300ms ease !important;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-soft);
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes ping-dot {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.ping-dot {
+  animation: ping-dot 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ---------- Hero backdrop ---------- */
+.hero-bg {
+  /* fade the whole layer out at the bottom so it blends into the next section */
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+.hero-glow {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) var(--glow-strength), transparent) 0%,
+    color-mix(in srgb, var(--accent) calc(var(--glow-strength) * 0.45), transparent) 35%,
+    transparent 70%
+  );
+  filter: blur(60px);
+  will-change: transform;
+}
+.hero-glow-a {
+  animation: hero-drift-a 18s ease-in-out infinite alternate;
+}
+.hero-glow-b {
+  opacity: 0.7;
+  animation: hero-drift-b 22s ease-in-out infinite alternate;
+}
+@keyframes hero-drift-a {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-6%, 8%) scale(1.08); }
+  100% { transform: translate(4%, -4%) scale(0.96); }
+}
+@keyframes hero-drift-b {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8%, -6%) scale(1.1); }
+  100% { transform: translate(-4%, 5%) scale(0.95); }
+}
+.hero-grain {
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-intro-seen] [data-intro-loader] {
+  display: none;
+}

@@ -1,0 +1,128 @@
+# CLAUDE.md
+
+Personal portfolio for **Nour Al-Ein Raafat**, a full-stack web developer based in Cairo, Egypt.
+This replaces the old site at https://nouralain.vercel.app (the old site is the content source).
+
+## Tech stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- Framer Motion for animations
+- `next-themes` for light/dark mode (default: follow system, toggle in navbar)
+- `next/font` for fonts: **Geist Sans** (body/UI) + **Instrument Serif italic** (highlight words in headings)
+- Deploy target: Vercel
+
+## Design references
+
+- Overall look, feel and animations: https://abdallaahmed.icu/en
+- Projects section: https://www.tajmirul.site/#selected-projects (copy its layout and hover behavior)
+- Do not copy either site's text, branding or images, only the layout ideas.
+
+## Color palette (B: burgundy + cream + charcoal)
+
+Define these as CSS variables in `globals.css` and map them in the Tailwind config. Never hardcode hex values in components.
+
+| Token        | Light     | Dark      | Use                          |
+| ------------ | --------- | --------- | ---------------------------- |
+| `background` | `#F7F3EC` | `#111012` | page background              |
+| `surface`    | `#FFFDF9` | `#1B1A1D` | cards, navbar, chips         |
+| `foreground` | `#1C1A17` | `#F2EEE8` | main text                    |
+| `muted`      | `#6B6358` | `#A39C92` | secondary text               |
+| `accent`     | `#7B1E32` | `#B32A47` | burgundy: buttons, links, numbers, active states |
+| `accent-soft`| `#7B1E32` | `#D96A82` | accent text on dark backgrounds (highlights) |
+| `secondary`  | `#6B5E4A` | `#D8CBB5` | tags / chips text            |
+| `border`     | `#E6DED1` | `#2A282C` | lines and borders            |
+
+Text on `accent` buttons is white. Burgundy is the only strong color; keep everything else neutral.
+
+## Page structure (single page, in this order)
+
+1. **Intro loader**: the name "NOUR AL-EIN" animates in letter by letter, then the loader slides away to reveal the page. Show once per session (sessionStorage) and keep it short (~2s).
+2. **Navbar**: "NA." logo, links (About, Work, Experience, Skills, Contact), theme toggle. On small screens it collapses into a toggle (hamburger) menu.
+3. **Hero**
+   - Left: an "Available for freelance" status badge, a big headline with one serif-italic burgundy word, a short intro line, and buttons: **Book a call** (mailto), **View projects** (scrolls to #work), **Download CV** (`/Nour_ElAin_Resume.pdf`). A row of core tech icons below.
+   - Right: an **animated code editor window** (`nour.ts`) that types out a TypeScript object about Nour (role, location, stack, builds, available: true) with a blinking burgundy cursor. No photo.
+4. **Selected work** (`#work`): same design as tajmirul.site. A full-width list of big bold project titles numbered `01.`, `02.`… with tech tags under each, and lines between rows. Hovering a row shows a floating screenshot preview that follows the mouse. Clicking opens the **live demo in a new tab** (`target="_blank" rel="noopener noreferrer"`). On touch devices there's no hover preview, so show a small thumbnail instead.
+5. **About**: medium length, no animated counters (see content below).
+6. **What I do**: 4 numbered items (see content below).
+7. **Experience timeline**: a vertical line with a burgundy dot per role and a line that fills as you scroll. Each role shows title, company, dates, 2–3 bullets and tech chips. The user may remove this section later, so keep it a self-contained component.
+8. **Skills folders**: 3 folders (Frontend, Backend and database, Tools and DevOps). Clicking a folder fans out its skill cards (inspired by abdallaahmed.icu).
+9. **GitHub activity**: contribution graph for `nouralain` (e.g. `react-github-calendar`), colored with the burgundy scale.
+10. **Contact + footer**: a "Have a project in mind?" heading, a big email link, social icons, and copyright.
+11. **Floating WhatsApp button**: bottom-right, links to `https://wa.me/201041124587` in a new tab. It's a free link, no Twilio or API.
+
+Animations: sections fade and slide up on scroll (Framer Motion `whileInView`, once). Respect `prefers-reduced-motion`. Smooth theme switch.
+
+## Content
+
+**Name:** Nour Al-Ein Raafat · **Role:** Full-Stack Developer · **Location:** Cairo, Egypt
+**Email:** nourealainahmed1@gmail.com
+**GitHub:** https://github.com/nouralain
+**LinkedIn:** https://www.linkedin.com/in/nour-el-ain-ayoub-22b545378 (this is the correct one)
+**Phone:** not shown on the site (only in the CV and the WhatsApp link)
+**CV:** download from https://nouralain.vercel.app/static/media/Nour_ElAin_Resume_.f47d44d1215575765de6.pdf and save it as `public/Nour_ElAin_Resume.pdf`
+
+### About (approved text)
+
+I'm Nour Al-Ein, a full-stack developer from Cairo who turns ideas into complete, production-ready web products, from the database to the last hover state.
+
+I work mostly with Next.js, TypeScript and Node.js, and I enjoy the parts many developers skip: clean data flow, solid authentication, and interfaces that feel fast. Recently I've been building SaaS platforms as a freelancer, including a market research platform with four role-based portals and business websites powered by a CMS.
+
+Outside of code, you'll find me gaming, making graphic designs, or exploring new places.
+
+### What I do (approved)
+
+1. **SaaS platforms**: role-based portals, authentication, dashboards, real-time data.
+2. **Business websites**: fast and SEO-friendly, with a CMS your client can edit and working contact forms.
+3. **E-commerce**: product catalogs, cart, wishlist, checkout.
+4. **APIs and backends**: REST and GraphQL APIs, databases, Docker and CI/CD.
+
+### Projects (in this order)
+
+Screenshots: take fresh screenshots of each live demo (desktop, 16:10) and save them as `public/projects/<slug>.webp`.
+
+| # | Title | Slug | Description | Tags | Demo | GitHub |
+|---|-------|------|-------------|------|------|--------|
+| 01 | Afaq Group | afaq | Website for an exhibition and event management company with Sanity CMS, deep-linked service tabs, and a secure contact system (Server Actions, Zod, Resend). | Next.js, TypeScript, Sanity, Tailwind CSS, Shadcn | https://www.afaqegypt.com/ | — |
+| 02 | In Light | inlight | Market research platform powering MENA's first proprietary online consumer panel, with four role-based portals (Admin, Client, Consumer, Medical). | Next.js, TypeScript, Convex, Clerk, Tailwind CSS, Shadcn, Zod | https://www.in-light.tech/ | — |
+| 03 | Cartify | cartify | Full-stack e-commerce platform with product browsing, filtering, cart, wishlist, and checkout. | Next.js, TypeScript, Tailwind CSS, Shadcn, Zod, Auth.js, Redux Toolkit | https://cartify-v2.vercel.app/ | — |
+| 04 | Flux Circle | flux-circle | Social platform with posts, likes, comments and replies, and real-time notifications. | React.js, JavaScript, Tailwind CSS, TanStack Query, Zod, HeroUI, Axios | https://flux-circle-social-app-agw5.vercel.app/ | https://github.com/nouralain/FluxCircle-social-app |
+| 05 | Nutriplan | nutriplan | Vanilla JS app for logging meals, tracking daily calories, and visualizing weekly nutrition, built with OOP. | JavaScript, Bootstrap, OOP | https://nutri-plan-rust.vercel.app/ | https://github.com/nouralain/NutriPlan |
+| 06 | ContactHub | contacthub | CRUD contact manager with Favorites and Emergency categories, supporting 1,000+ contacts. | JavaScript, Bootstrap | https://contact-hub-mu.vercel.app/ | https://github.com/nouralain/ContactHub |
+| 07 | UX Blog | ux-blog | Blog website about tech, design, and culture. | HTML, CSS | https://nouralain.github.io/The-UX-review-Blog-/ | https://github.com/nouralain/The-UX-review-Blog- |
+
+### Experience
+
+1. **Freelance Full-Stack Developer, In Light Consumer Insights** (May 2026 – Present)
+   - Built and shipped the company's marketing website with Next.js, Shadcn UI and Server Actions, plus a contact pipeline using Resend, React Hook Form and Zod.
+   - Designed and built a full-stack survey and rewards platform with four role-based portals (Admin, Respondent, Medical Respondent, Client) using Next.js, TypeScript and Convex.
+   - Implemented Clerk authentication and a typed status-return pattern for business logic across Convex queries and mutations.
+   - Tags: Next.js, TypeScript, Convex, Clerk, Shadcn, Zod
+2. **Freelance Full-Stack Developer, Afaq (Exhibitions and Events)** (June 2026 – July 2026)
+   - Built a high-performance website for an event and exhibition agency with Next.js, TypeScript and Tailwind CSS.
+   - Integrated Sanity CMS so non-technical team members can manage page content.
+   - Set up a secure contact form (Server Actions, Zod, Resend), custom domain DNS, Vercel deployment and Google Analytics.
+   - Tags: Next.js, TypeScript, Sanity, Tailwind CSS, Resend
+3. **Frontend Developer Intern, Route Academy** (June 2025 – Feb 2026), Dokki, Egypt
+   - Built and deployed 2+ full-stack web apps from scratch with React.js, TypeScript, Next.js and REST APIs.
+   - Used production patterns: custom hooks, protected routes, SSR with the App Router, React Hook Form + Zod.
+   - Managed global state with Redux Toolkit and server state with TanStack Query.
+   - Tags: React.js, Next.js, TypeScript, Redux Toolkit, TanStack Query
+
+### Skills (for the folders)
+
+- **Frontend:** JavaScript, TypeScript, React.js, Next.js, Redux, TanStack Query, Tailwind CSS, Bootstrap, Material UI, Shadcn, Zod
+- **Backend and database:** Node.js, Express.js, MongoDB, PostgreSQL, Prisma, Convex, GraphQL, Redis, Auth.js, Clerk, OAuth2, Sanity
+- **Tools and DevOps:** Git, Docker, CI/CD, Vitest, Postman, Sentry, VS Code, Cursor
+
+Hero core-stack icons: Next.js, TypeScript, React, Node.js, MongoDB, Tailwind CSS.
+
+## Conventions
+
+- Keep content in typed data files under `src/data/` (`projects.ts`, `experience.ts`, `skills.ts`, `site.ts`) so it can be edited without touching components.
+- One component per section in `src/components/sections/`; shared UI pieces in `src/components/ui/`.
+- Use `next/image` for all images.
+- Responsive and mobile-first. Test at 375px, 768px and 1280px, with no horizontal scroll.
+- Accessibility: semantic headings, alt text, visible focus states, `aria-label` on icon-only buttons, good contrast in both themes.
+- Metadata: title "Nour Al-Ein | Full-Stack Developer", description, Open Graph image, favicon.
+- Run `npm run lint` and `npm run build` before calling any task done.
