@@ -65,7 +65,7 @@ export const codeSnippet = `const nour = {
   role: "Full-Stack Developer",
   location: "Cairo, Egypt",
   stack: ["Next.js", "TypeScript", "Node.js"],
-  database: ["PostgreSQL", "Prisma", "SQL"],
+  database: ["PostgreSQL", "MongoDB", "Prisma", "SQL"],
   builds: ["SaaS", "Websites", "APIs"],
   available: true,
 };`;
