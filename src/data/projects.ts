@@ -20,7 +20,7 @@ export const projects: Project[] = [
     title: "In Light",
     slug: "inlight",
     description:
-      "Market research platform powering MENA's first proprietary online consumer panel, with four role-based portals (Admin, Client, Consumer, Medical).",
+      "Market research platform powering MENA's first proprietary online consumer panel, with six role-based portals (Admin, Client, Accountant, Respondent, Medical Respondent, Moderator).",
     tags: ["Next.js", "TypeScript", "Convex", "Clerk", "Tailwind CSS", "Shadcn", "Zod"],
     demo: "https://www.in-light.tech/",
   },
