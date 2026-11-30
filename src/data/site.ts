@@ -36,7 +36,7 @@ export const hero = {
 
 export const about = [
   "I'm Nour Al-Ein, a full-stack developer from Cairo who turns ideas into complete, production-ready web products, from the database to the last hover state.",
-  "I work mostly with Next.js, TypeScript and Node.js, and I enjoy the parts many developers skip: clean data flow, solid authentication, and interfaces that feel fast. Recently I've been building SaaS platforms as a freelancer, including a market research platform with four role-based portals and business websites powered by a CMS.",
+  "I work across the whole stack, mostly with Next.js, TypeScript and Node.js, and I enjoy the parts many developers skip: clean data flow, solid authentication, and interfaces that feel fast. Whether it's a SaaS platform, a business website, an online store or a custom API, I take it from first idea to launch and build it to be easy to grow and maintain.",
   "Outside of code, you'll find me gaming, making graphic designs, or exploring new places.",
 ] as const;
 

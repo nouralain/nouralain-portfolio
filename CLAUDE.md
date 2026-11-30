@@ -66,7 +66,9 @@ Animations: sections fade and slide up on scroll (Framer Motion `whileInView`, o
 
 I'm Nour Al-Ein, a full-stack developer from Cairo who turns ideas into complete, production-ready web products, from the database to the last hover state.
 
-I work mostly with Next.js, TypeScript and Node.js, and I enjoy the parts many developers skip: clean data flow, solid authentication, and interfaces that feel fast. Recently I've been building SaaS platforms as a freelancer, including a market research platform with four role-based portals and business websites powered by a CMS.
+I work across the whole stack, mostly with Next.js, TypeScript and Node.js, and I enjoy the parts many developers skip: clean data flow, solid authentication, and interfaces that feel fast. Whether it's a SaaS platform, a business website, an online store or a custom API, I take it from first idea to launch and build it to be easy to grow and maintain.
+
+(Keep the About text general: don't mention specific projects, so new clients see a broad skill set.)
 
 Outside of code, you'll find me gaming, making graphic designs, or exploring new places.
 
@@ -96,7 +98,7 @@ Screenshots: take fresh screenshots of each live demo (desktop, 16:10) and save 
 
 1. **Freelance Full-Stack Developer, In Light Consumer Insights** (May 2026 – Present)
    - Built and shipped the company's marketing website with Next.js, Shadcn UI and Server Actions, plus a contact pipeline using Resend, React Hook Form and Zod.
-   - Designed and built a full-stack survey and rewards platform with four role-based portals (Admin, Respondent, Medical Respondent, Client) using Next.js, TypeScript and Convex.
+   - Designed and built a full-stack survey and rewards platform with six role-based portals (Admin, Client, Accountant, Respondent, Medical Respondent, Moderator) using Next.js, TypeScript and Convex.
    - Implemented Clerk authentication and a typed status-return pattern for business logic across Convex queries and mutations.
    - Tags: Next.js, TypeScript, Convex, Clerk, Shadcn, Zod
 2. **Freelance Full-Stack Developer, Afaq (Exhibitions and Events)** (June 2026 – July 2026)
