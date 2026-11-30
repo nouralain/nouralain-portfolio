@@ -1,43 +1,27 @@
-"use client";
-
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projects } from "@/data/projects";
 
-const PREVIEW_W = 400;
-const PREVIEW_H = 250;
 
+// On large hover-capable screens each row gets a preview pinned to its right
+// that fades in on hover/focus. Touch devices and small screens get an
+// always-visible thumbnail instead.
 export function SelectedWork() {
-  const [active, setActive] = useState<number | null>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 260, damping: 28, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 260, damping: 28, mass: 0.6 });
-
-  const onMove = (e: React.MouseEvent) => {
-    x.set(e.clientX - PREVIEW_W / 2);
-    y.set(e.clientY - PREVIEW_H - 24);
-  };
-
   return (
     <section id="work" aria-labelledby="work-heading" className="px-4 py-24 sm:px-6 md:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeading id="work-heading" eyebrow="Selected work" title="Things I've" accent="built" />
 
-        <ul className="border-t border-border" onMouseMove={onMove} onMouseLeave={() => setActive(null)}>
+        <ul className="border-t border-border">
           {projects.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={i * 0.04} className="group relative border-b border-border">
               <a
                 href={p.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(null)}
-                className="flex items-start gap-4 py-8 pr-12 transition-colors sm:gap-8 md:py-10"
+                className="relative flex items-start gap-4 py-8 pr-12 transition-colors sm:gap-8 md:py-10"
                 aria-label={`${p.title}: open live demo in a new tab`}
               >
                 <span className="pt-2 font-mono text-sm text-accent-soft sm:pt-3 md:pt-4">
@@ -57,8 +41,8 @@ export function SelectedWork() {
                     ))}
                   </ul>
 
-                  {/* Touch devices: no hover preview, so show a thumbnail. */}
-                  <div className="relative mt-5 aspect-[16/10] w-full max-w-sm overflow-hidden rounded-xl border border-border [@media(hover:hover)]:hidden">
+                  {/* Touch devices and small screens: always-visible thumbnail. */}
+                  <div className="relative mt-5 aspect-[16/10] w-full max-w-sm overflow-hidden rounded-xl border border-border lg:[@media(hover:hover)]:hidden">
                     <Image
                       src={`/projects/${p.slug}.webp`}
                       alt={`Screenshot of ${p.title}`}
@@ -68,6 +52,21 @@ export function SelectedWork() {
                     />
                   </div>
                 </div>
+
+                {/* Fixed preview on the right, as tall as the row; fades in on hover. */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-6 right-14 hidden aspect-[16/10] overflow-hidden rounded-xl border border-border bg-surface opacity-0 shadow-xl transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100 md:inset-y-8 lg:[@media(hover:hover)]:block"
+                >
+                  <Image
+                    src={`/projects/${p.slug}.webp`}
+                    alt=""
+                    fill
+                    sizes="400px"
+                    className="object-cover object-top"
+                  />
+                </div>
+
                 <FiArrowUpRight
                   className="absolute right-0 top-9 size-7 text-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent-soft md:top-12 md:size-9"
                   aria-hidden="true"
@@ -88,37 +87,6 @@ export function SelectedWork() {
           ))}
         </ul>
       </div>
-
-      {/* Floating preview that follows the cursor (hover-capable devices only). */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-40 hidden [@media(hover:hover)]:block"
-        style={{ x: sx, y: sy, width: PREVIEW_W, height: PREVIEW_H }}
-      >
-        <AnimatePresence>
-          {active !== null && (
-            <motion.div
-              key="preview"
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.85 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative size-full overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
-            >
-              {projects.map((p, i) => (
-                <Image
-                  key={p.slug}
-                  src={`/projects/${p.slug}.webp`}
-                  alt=""
-                  fill
-                  sizes={`${PREVIEW_W}px`}
-                  className={`object-cover object-top transition-opacity duration-300 ${active === i ? "opacity-100" : "opacity-0"}`}
-                />
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
     </section>
   );
 }
