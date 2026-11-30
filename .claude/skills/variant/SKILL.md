@@ -10,9 +10,8 @@ The user compares design options side by side and picks one later. Follow these 
 ## 1. Branch
 
 - Run `git status --short`. If there are uncommitted changes, ask the user what to do with them before switching.
-- Base the branch on the version the user wants to build from (usually the current branch; ask only if unclear).
-- Name it after the idea, in kebab-case: `hero-spotlight`, `page-spotlight`, `work-grid-layout`.
-- `git switch -c <name>`
+- Tweaks to the section being worked on: stay on (or create) that section's branch, e.g. `hero-edits`, and make the change as a new commit.
+- A different look the user wants to compare with the current one: create a short-lived side branch from the section branch, e.g. `hero-alt-glow` (`git switch -c <name>`). Delete it once the user picks a version.
 
 ## 2. Make the change
 

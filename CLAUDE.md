@@ -129,9 +129,10 @@ Hero core-stack icons: Next.js, TypeScript, React, Node.js, MongoDB, Tailwind CS
 
 ## Git workflow
 
-- Make each new design change or experiment on its own branch, never directly on `main`.
-- Do not merge into `main` until the user explicitly says so.
-- After merging, switch the working copy to `main` and push it so GitHub stays in sync.
+- Never commit directly to `main`.
+- One branch per section or task, named after it (`hero-edits`, `projects-section`, `seo-metadata`). Each edit is its own focused commit on that branch.
+- Only when the user wants to compare two different looks, create a short-lived side branch for the alternative (`hero-alt-glow`), and delete it once one is picked.
+- Do not merge into `main` until the user explicitly says the section is done. Then merge, switch the working copy to `main`, push, and offer to delete merged branches.
 
 ## Suggesting skills
 
