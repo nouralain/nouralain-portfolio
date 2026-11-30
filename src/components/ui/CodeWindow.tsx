@@ -1,7 +1,7 @@
 "use client";
 
 import { useInView, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { codeSnippet } from "@/data/site";
 import { introDelay } from "./IntroLoader";
 
@@ -21,6 +21,26 @@ function tokenize(src: string): Token[] {
     else out.push({ text: m[0], cls: "text-foreground" });
   }
   return out;
+}
+
+/** Splits a token stream into one token array per source line. */
+function splitLines(tokens: Token[]): Token[][] {
+  const lines: Token[][] = [[]];
+  for (const t of tokens) {
+    t.text.split("\n").forEach((part, i) => {
+      if (i > 0) lines.push([]);
+      if (part) lines[lines.length - 1].push({ text: part, cls: t.cls });
+    });
+  }
+  return lines;
+}
+
+function renderTokens(tokens: Token[]) {
+  return tokens.map((t, i) => (
+    <span key={i} className={t.cls}>
+      {t.text}
+    </span>
+  ));
 }
 
 export function CodeWindow() {
@@ -44,8 +64,9 @@ export function CodeWindow() {
     return () => window.clearTimeout(timer);
   }, [inView, reduce, total]);
 
-  const tokens = tokenize(codeSnippet.slice(0, shown));
-  const lineCount = codeSnippet.split("\n").length;
+  const fullLines = splitLines(tokenize(codeSnippet));
+  const typedLines = splitLines(tokenize(codeSnippet.slice(0, shown)));
+  const caretLine = typedLines.length - 1;
 
   return (
     <div
@@ -58,23 +79,37 @@ export function CodeWindow() {
         <span className="size-3 rounded-full bg-border" aria-hidden="true" />
         <span className="ml-3 font-mono text-xs text-muted">nour.ts</span>
       </div>
-      <div className="flex gap-4 overflow-x-auto p-5 font-mono text-[12.5px] leading-6 sm:text-sm sm:leading-7">
-        <div className="select-none text-right text-muted/50" aria-hidden="true">
-          {Array.from({ length: lineCount }, (_, i) => (
-            <div key={i}>{i + 1}</div>
-          ))}
-        </div>
-        <pre className="min-w-0 flex-1 whitespace-pre" aria-label="TypeScript object describing Nour">
-          <code>
-            {tokens.map((t, i) => (
-              <span key={i} className={t.cls}>
-                {t.text}
+      {/* One row per line so line numbers stay aligned when long lines wrap on
+          small screens. Each row holds an invisible copy of the full line to
+          reserve its final height, so the box doesn't grow while typing. */}
+      <pre
+        className="p-5 font-mono text-[12.5px] leading-6 sm:text-sm sm:leading-7"
+        aria-label="TypeScript object describing Nour"
+      >
+        <code className="grid grid-cols-[auto_1fr] gap-x-4">
+          {fullLines.map((full, i) => (
+            <Fragment key={i}>
+              <span className="select-none text-right text-muted/50" aria-hidden="true">
+                {i + 1}
               </span>
-            ))}
-            <span className="caret ml-px inline-block h-[1.1em] w-[2px] translate-y-[3px] bg-accent-soft" aria-hidden="true" />
-          </code>
-        </pre>
-      </div>
+              <span className="grid min-w-0 whitespace-pre-wrap break-words pl-[4ch] -indent-[4ch]">
+                <span className="invisible [grid-area:1/1]" aria-hidden="true">
+                  {renderTokens(full)}
+                </span>
+                <span className="[grid-area:1/1]">
+                  {renderTokens(typedLines[i] ?? [])}
+                  {i === caretLine && (
+                    <span
+                      className="caret ml-px inline-block h-[1.1em] w-[2px] translate-y-[3px] bg-accent-soft"
+                      aria-hidden="true"
+                    />
+                  )}
+                </span>
+              </span>
+            </Fragment>
+          ))}
+        </code>
+      </pre>
     </div>
   );
 }
