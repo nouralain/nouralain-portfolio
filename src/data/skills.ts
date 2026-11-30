@@ -27,6 +27,7 @@ export const skillFolders: SkillFolder[] = [
       "Express.js",
       "MongoDB",
       "PostgreSQL",
+      "SQL",
       "Prisma",
       "Convex",
       "GraphQL",

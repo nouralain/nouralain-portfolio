@@ -30,7 +30,7 @@ import {
   SiZod,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
-import { FiKey, FiLock } from "react-icons/fi";
+import { FiDatabase, FiKey, FiLock } from "react-icons/fi";
 
 const icons: Record<string, IconType> = {
   "Next.js": SiNextdotjs,
@@ -49,6 +49,7 @@ const icons: Record<string, IconType> = {
   Zod: SiZod,
   "Express.js": SiExpress,
   PostgreSQL: SiPostgresql,
+  SQL: FiDatabase,
   Prisma: SiPrisma,
   Convex: SiConvex,
   GraphQL: SiGraphql,

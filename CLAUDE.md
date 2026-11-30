@@ -66,7 +66,7 @@ Animations: sections fade and slide up on scroll (Framer Motion `whileInView`, o
 
 I'm Nour Al-Ein, a full-stack developer from Cairo who turns ideas into complete, production-ready web products, from the database to the last hover state.
 
-I work across the whole stack, mostly with Next.js, TypeScript and Node.js, and I enjoy the parts many developers skip: clean data flow, solid authentication, and interfaces that feel fast. Whether it's a SaaS platform, a business website, an online store or a custom API, I take it from first idea to launch and build it to be easy to grow and maintain.
+I work across the whole stack, mostly with Next.js and TypeScript on the front end, and Node.js with SQL databases like PostgreSQL (through Prisma) on the back end. I enjoy the parts many developers skip: clean data flow, solid authentication, and interfaces that feel fast. Whether it's a SaaS platform, a business website, an online store or a custom API, I take it from first idea to launch and build it to be easy to grow and maintain.
 
 (Keep the About text general: don't mention specific projects, so new clients see a broad skill set.)
 
@@ -115,10 +115,12 @@ Screenshots: take fresh screenshots of each live demo (desktop, 16:10) and save 
 ### Skills (for the folders)
 
 - **Frontend:** JavaScript, TypeScript, React.js, Next.js, Redux, TanStack Query, Tailwind CSS, Bootstrap, Material UI, Shadcn, Zod
-- **Backend and database:** Node.js, Express.js, MongoDB, PostgreSQL, Prisma, Convex, GraphQL, Redis, Auth.js, Clerk, OAuth2, Sanity
+- **Backend and database:** Node.js, Express.js, MongoDB, PostgreSQL, SQL, Prisma, Convex, GraphQL, Redis, Auth.js, Clerk, OAuth2, Sanity
 - **Tools and DevOps:** Git, Docker, CI/CD, Vitest, Postman, Sentry, VS Code, Cursor
 
-Hero core-stack icons: Next.js, TypeScript, React, Node.js, MongoDB, Tailwind CSS.
+Hero core-stack icons: Next.js, TypeScript, React, Node.js, PostgreSQL, Prisma, MongoDB, Tailwind CSS.
+
+Whenever Node.js is mentioned as the backend, also mention PostgreSQL / Prisma / SQL (Nour works with SQL databases, not only Node).
 
 ## Conventions
 

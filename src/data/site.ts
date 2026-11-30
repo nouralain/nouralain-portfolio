@@ -13,7 +13,7 @@ export const site = {
   url: "https://nouralain.vercel.app",
   title: "Nour Al-Ein | Full-Stack Developer",
   description:
-    "Nour Al-Ein Raafat is a full-stack developer in Cairo building production-ready web products with Next.js, TypeScript and Node.js: SaaS platforms, business websites, e-commerce and APIs.",
+    "Nour Al-Ein Raafat is a full-stack developer in Cairo building production-ready web products with Next.js, TypeScript, Node.js, PostgreSQL and Prisma: SaaS platforms, business websites, e-commerce and APIs.",
 } as const;
 
 export const navLinks = [
@@ -30,13 +30,13 @@ export const hero = {
   headlineAccent: "effortless",
   headlineEnd: "from database to pixel.",
   intro:
-    "Full-stack developer in Cairo. I design and ship fast, reliable apps with Next.js, TypeScript and Node.js.",
-  coreStack: ["Next.js", "TypeScript", "React", "Node.js", "MongoDB", "Tailwind CSS"],
+    "Full-stack developer in Cairo. I design and ship fast, reliable apps with Next.js, TypeScript, Node.js and PostgreSQL.",
+  coreStack: ["Next.js", "TypeScript", "React", "Node.js", "PostgreSQL", "Prisma", "MongoDB", "Tailwind CSS"],
 } as const;
 
 export const about = [
   "I'm Nour Al-Ein, a full-stack developer from Cairo who turns ideas into complete, production-ready web products, from the database to the last hover state.",
-  "I work across the whole stack, mostly with Next.js, TypeScript and Node.js, and I enjoy the parts many developers skip: clean data flow, solid authentication, and interfaces that feel fast. Whether it's a SaaS platform, a business website, an online store or a custom API, I take it from first idea to launch and build it to be easy to grow and maintain.",
+  "I work across the whole stack, mostly with Next.js and TypeScript on the front end, and Node.js with SQL databases like PostgreSQL (through Prisma) on the back end. I enjoy the parts many developers skip: clean data flow, solid authentication, and interfaces that feel fast. Whether it's a SaaS platform, a business website, an online store or a custom API, I take it from first idea to launch and build it to be easy to grow and maintain.",
   "Outside of code, you'll find me gaming, making graphic designs, or exploring new places.",
 ] as const;
 
@@ -65,6 +65,7 @@ export const codeSnippet = `const nour = {
   role: "Full-Stack Developer",
   location: "Cairo, Egypt",
   stack: ["Next.js", "TypeScript", "Node.js"],
+  database: ["PostgreSQL", "Prisma", "SQL"],
   builds: ["SaaS", "Websites", "APIs"],
   available: true,
 };`;

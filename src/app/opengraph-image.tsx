@@ -29,7 +29,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 44, color: "#7B1E32", marginTop: 12 }}>{site.role}</div>
         </div>
         <div style={{ fontSize: 28, color: "#6B6358", display: "flex" }}>
-          {site.location} · Next.js · TypeScript · Node.js
+          {site.location} · Next.js · TypeScript · Node.js · PostgreSQL
         </div>
       </div>
     ),
