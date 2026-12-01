@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -65,7 +65,7 @@ export function Skills() {
         <div id="skills-cards" aria-live="polite" className="mt-12 min-h-[220px]">
           {/* initial={false}: the first folder is visible in the server HTML */}
           <AnimatePresence mode="wait" initial={false}>
-            <motion.ul
+            <m.ul
               key={folder.name}
               aria-label={`${folder.name} skills`}
               className="flex flex-wrap justify-center gap-3 md:gap-4"
@@ -74,7 +74,7 @@ export function Skills() {
               {folder.skills.map((s, i) => {
                 const mid = (folder.skills.length - 1) / 2;
                 return (
-                  <motion.li
+                  <m.li
                     key={s}
                     initial={{ opacity: 0, y: -70, scale: 0.6, rotate: (i - mid) * 6 }}
                     animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
@@ -84,10 +84,10 @@ export function Skills() {
                   >
                     <TechIcon name={s} className="size-5 text-accent-soft" />
                     {s}
-                  </motion.li>
+                  </m.li>
                 );
               })}
-            </motion.ul>
+            </m.ul>
           </AnimatePresence>
         </div>
       </div>

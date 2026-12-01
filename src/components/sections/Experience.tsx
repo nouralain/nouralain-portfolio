@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "framer-motion";
+import { m, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
 import { Chip } from "@/components/ui/Chip";
 import { Reveal } from "@/components/ui/Reveal";
@@ -21,7 +21,7 @@ export function Experience() {
         <div className="relative ml-2 md:ml-4">
           {/* track + progress fill */}
           <span className="absolute left-0 top-2 h-[calc(100%-0.5rem)] w-px bg-border" aria-hidden="true" />
-          <motion.span
+          <m.span
             className="absolute left-0 top-2 h-[calc(100%-0.5rem)] w-px origin-top bg-accent"
             style={{ scaleY }}
             aria-hidden="true"
