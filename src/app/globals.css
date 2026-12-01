@@ -212,6 +212,16 @@ html[data-intro-seen] {
   animation-name: slide-up;
 }
 
+/* Skill pills pop up out of their folder when it opens. */
+@keyframes skill-pill {
+  from { opacity: 0; transform: translateY(80px) scale(0.6); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-pill {
+    animation: skill-pill 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--i) * 0.035s) both;
+  }
+}
+
 /* Scroll reveal, driven by Reveal.tsx. */
 [data-reveal="hidden"] {
   opacity: 0;

@@ -46,7 +46,7 @@ Text on `accent` buttons is white. Burgundy is the only strong color; keep every
 5. **About**: medium length, no animated counters (see content below).
 6. **What I do**: 4 numbered items (see content below).
 7. **Experience timeline**: a vertical line with a burgundy dot per role and a line that fills as you scroll. Each role shows title, company, dates, 2–3 bullets and tech chips. The user may remove this section later, so keep it a self-contained component.
-8. **Skills folders**: 3 folders (Frontend, Backend and database, Tools and DevOps). Clicking a folder fans out its skill cards (inspired by abdallaahmed.icu).
+8. **Skills folders**: 3 folders (Frontend, Backend and database, Tools and DevOps), each with a raised tab, a short description and an Open/Close pill (inspired by abdallaahmed.icu). A closed folder shows its first icons peeking out from inside it. Opening one turns it burgundy and its skill pills pop up above it. Only one is open at a time; the first starts open.
 9. **GitHub activity**: contribution graph for `nouralain` (e.g. `react-github-calendar`), colored with the burgundy scale.
 10. **Contact + footer**: a "Have a project in mind?" heading, a big email link, social icons, and copyright.
 11. **Floating WhatsApp button**: bottom-right, links to `https://wa.me/201041124587` in a new tab. It's a free link, no Twilio or API.

@@ -1,11 +1,15 @@
 export type SkillFolder = {
+  id: "frontend" | "backend" | "tools";
   name: string;
+  description: string;
   skills: string[];
 };
 
 export const skillFolders: SkillFolder[] = [
   {
+    id: "frontend",
     name: "Frontend",
+    description: "Interfaces, data fetching, state, styling and form validation.",
     skills: [
       "JavaScript",
       "TypeScript",
@@ -21,7 +25,9 @@ export const skillFolders: SkillFolder[] = [
     ],
   },
   {
+    id: "backend",
     name: "Backend and database",
+    description: "APIs with Node.js, SQL databases like PostgreSQL through Prisma, and auth.",
     skills: [
       "Node.js",
       "Express.js",
@@ -39,7 +45,9 @@ export const skillFolders: SkillFolder[] = [
     ],
   },
   {
+    id: "tools",
     name: "Tools and DevOps",
+    description: "Version control, containers, testing, monitoring and editors.",
     skills: ["Git", "Docker", "CI/CD", "Vitest", "Postman", "Sentry", "VS Code", "Cursor"],
   },
 ];
