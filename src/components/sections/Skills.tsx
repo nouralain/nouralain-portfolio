@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import { FiMonitor, FiPlus, FiServer, FiTool, FiX } from "react-icons/fi";
 import { Reveal } from "@/components/ui/Reveal";
@@ -28,6 +28,9 @@ const peekSlots = [
 const FRONT_PATH =
   "M0 24Q0 0 24 0H222C278 0 276 72 336 72H408Q432 72 432 96V208Q432 232 408 232H24Q0 232 0 208Z";
 
+/* Gap above the folder (mt-12) plus enough to clear the lower shoulder of its front. */
+const PILL_START_DEPTH = 48 + 80;
+
 type FolderProps = {
   folder: SkillFolder;
   index: number;
@@ -40,6 +43,22 @@ function Folder({ folder, index, open, onToggle }: FolderProps) {
   const titleId = `skills-${folder.id}-title`;
   const descriptionId = `skills-${folder.id}-description`;
   const listId = `skills-${folder.id}-list`;
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // How far each pill travels: from its place above the folder down to behind the folder front.
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const measure = () => {
+      for (const pill of list.querySelectorAll("li")) {
+        pill.style.setProperty("--slide", `${list.clientHeight - pill.offsetTop + PILL_START_DEPTH}px`);
+      }
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [open]);
 
   return (
     // Reversed column: the button comes first for screen readers, the skills show above it.
@@ -51,7 +70,8 @@ function Folder({ folder, index, open, onToggle }: FolderProps) {
         aria-controls={listId}
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="group relative mt-12 block h-56 w-full text-left"
+        // Above the list, so pills slide out from behind the folder front.
+        className="group relative z-10 mt-12 block h-56 w-full text-left"
       >
         {/* icons inside the folder: they leave it when it opens */}
         <span aria-hidden="true">
@@ -62,7 +82,7 @@ function Folder({ folder, index, open, onToggle }: FolderProps) {
                 key={skill}
                 style={{ left: slot.left, top: slot.top, rotate: `${slot.rotate}deg` }}
                 className={`absolute flex size-14 justify-center rounded-xl border border-border bg-surface pt-2 shadow-sm transition duration-500 ${
-                  open ? "translate-y-16 opacity-0" : "group-hover:-translate-y-2"
+                  open ? "-translate-y-16 opacity-0" : "group-hover:-translate-y-2"
                 }`}
               >
                 <TechIcon name={skill} className="size-6 text-foreground" />
@@ -128,16 +148,20 @@ function Folder({ folder, index, open, onToggle }: FolderProps) {
 
       {/* On wide screens a closed list keeps its space, so nothing jumps when folders switch. */}
       <ul
+        ref={listRef}
         id={listId}
         aria-labelledby={titleId}
-        className={`flex flex-wrap content-end justify-center gap-2 ${open ? "" : "hidden lg:invisible lg:flex"}`}
+        // Closing stays visible until the pills are back inside (wide screens).
+        className={`relative flex flex-wrap content-end justify-center gap-2 ${
+          open ? "" : "hidden lg:invisible lg:flex lg:transition-[visibility] lg:duration-500"
+        }`}
       >
         {folder.skills.map((skill, i) => (
           <li
             key={skill}
             style={{ "--i": i, rotate: `${((i % 3) - 1) * 2}deg` } as CSSProperties}
             className={`flex items-center gap-2 rounded-full border border-accent-soft/50 bg-surface px-3.5 py-2 text-sm font-medium text-foreground shadow-sm ${
-              open ? "skill-pill" : ""
+              open ? "skill-pill-out" : "skill-pill-in"
             }`}
           >
             <TechIcon name={skill} className="size-4 text-accent-soft" />
