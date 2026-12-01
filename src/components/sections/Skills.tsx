@@ -63,7 +63,8 @@ export function Skills() {
         </Reveal>
 
         <div id="skills-cards" aria-live="polite" className="mt-12 min-h-[220px]">
-          <AnimatePresence mode="wait">
+          {/* initial={false}: the first folder is visible in the server HTML */}
+          <AnimatePresence mode="wait" initial={false}>
             <motion.ul
               key={folder.name}
               aria-label={`${folder.name} skills`}

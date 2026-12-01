@@ -37,7 +37,7 @@ Text on `accent` buttons is white. Burgundy is the only strong color; keep every
 
 ## Page structure (single page, in this order)
 
-1. **Intro loader**: the name "NOUR AL-EIN" animates in letter by letter, then the loader slides away to reveal the page. Show once per session (sessionStorage) and keep it short (~2s).
+1. **Intro loader**: the name "NOUR AL-EIN" animates in letter by letter, then the loader slides away to reveal the page. Show once per session (sessionStorage) and keep it short (~1.3s). It is CSS only, so it never waits for JavaScript.
 2. **Navbar**: "NA." logo, links (About, Work, Experience, Skills, Contact), theme toggle. On small screens it collapses into a toggle (hamburger) menu.
 3. **Hero**
    - Left: an "Available for freelance" status badge, a big headline with one serif-italic burgundy word, a short intro line, and buttons: **Book a call** (mailto), **View projects** (scrolls to #work), **Download CV** (`/Nour_ElAin_Resume.pdf`). A row of core tech icons below.
@@ -51,7 +51,9 @@ Text on `accent` buttons is white. Burgundy is the only strong color; keep every
 10. **Contact + footer**: a "Have a project in mind?" heading, a big email link, social icons, and copyright.
 11. **Floating WhatsApp button**: bottom-right, links to `https://wa.me/201041124587` in a new tab. It's a free link, no Twilio or API.
 
-Animations: sections fade and slide up on scroll (Framer Motion `whileInView`, once). Respect `prefers-reduced-motion`. Smooth theme switch.
+Animations: sections fade and slide up on scroll, once (the `Reveal` component). Respect `prefers-reduced-motion`. Smooth theme switch.
+
+Content must be visible without JavaScript: never server-render text at `opacity: 0`. Use CSS for on-load animations (the hero `h1` moves but doesn't fade).
 
 ## Content
 
