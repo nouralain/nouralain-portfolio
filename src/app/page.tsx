@@ -23,8 +23,8 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <SelectedWork />
         <About />
+        <SelectedWork />
         <WhatIDo />
         <Experience />
         <Skills />
