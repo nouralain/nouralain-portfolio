@@ -43,6 +43,13 @@ function renderTokens(tokens: Token[]) {
   ));
 }
 
+// The finished snippet never changes, so it's processed once, not on every keystroke.
+const fullLines = splitLines(tokenize(codeSnippet));
+
+/** Typing speed in milliseconds. */
+const CHAR_MS = 15;
+const NEWLINE_MS = 80;
+
 export function CodeWindow() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
@@ -58,13 +65,12 @@ export function CodeWindow() {
     const step = () => {
       i += 1;
       setCount(i);
-      if (i < total) timer = window.setTimeout(step, codeSnippet[i - 1] === "\n" ? 140 : 28);
+      if (i < total) timer = window.setTimeout(step, codeSnippet[i - 1] === "\n" ? NEWLINE_MS : CHAR_MS);
     };
     timer = window.setTimeout(step, introDelay() * 1000 + 200); // start after the intro loader
     return () => window.clearTimeout(timer);
   }, [inView, reduce, total]);
 
-  const fullLines = splitLines(tokenize(codeSnippet));
   const typedLines = splitLines(tokenize(codeSnippet.slice(0, shown)));
   const caretLine = typedLines.length - 1;
 
