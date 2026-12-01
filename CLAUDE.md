@@ -38,12 +38,12 @@ Text on `accent` buttons is white. Burgundy is the only strong color; keep every
 ## Page structure (single page, in this order)
 
 1. **Intro loader**: the name "NOUR AL-EIN" animates in letter by letter, then the loader slides away to reveal the page. Show once per session (sessionStorage) and keep it short (~1.3s). It is CSS only, so it never waits for JavaScript.
-2. **Navbar**: "NA." logo, links (About, Work, Experience, Skills, Contact), theme toggle. On small screens it collapses into a toggle (hamburger) menu.
+2. **Navbar**: "NA." logo, links in page order (About, Work, Experience, Skills, Contact), theme toggle. On small screens it collapses into a toggle (hamburger) menu.
 3. **Hero**
    - Left: an "Available for freelance" status badge, a big headline with one serif-italic burgundy word, a short intro line, and buttons: **Book a call** (mailto), **View projects** (scrolls to #work), **Download CV** (`/Nour_ElAin_Resume.pdf`). A row of core tech icons below.
    - Right: an **animated code editor window** (`nour.ts`) that types out a TypeScript object about Nour (role, location, stack, builds, available: true) with a blinking burgundy cursor. No photo.
-4. **Selected work** (`#work`): same design as tajmirul.site. A full-width list of big bold project titles numbered `01.`, `02.`… with tech tags under each, and lines between rows. Hovering a row shows a floating screenshot preview that follows the mouse. Clicking opens the **live demo in a new tab** (`target="_blank" rel="noopener noreferrer"`). On touch devices there's no hover preview, so show a small thumbnail instead.
-5. **About**: medium length, no animated counters (see content below).
+4. **About**: medium length, no animated counters (see content below).
+5. **Selected work** (`#work`): same design as tajmirul.site. A full-width list of big bold project titles numbered `01.`, `02.`… with tech tags under each, and lines between rows. Hovering a row shows a floating screenshot preview that follows the mouse. Clicking opens the **live demo in a new tab** (`target="_blank" rel="noopener noreferrer"`). On touch devices there's no hover preview, so show a small thumbnail instead.
 6. **What I do**: 4 numbered items (see content below).
 7. **Experience timeline**: a vertical line with a burgundy dot per role and a line that fills as you scroll. Each role shows title, company, dates, 2–3 bullets and tech chips. The user may remove this section later, so keep it a self-contained component.
 8. **Skills folders**: 3 folders (Frontend, Backend and database, Tools and DevOps), each with a raised tab, a short description and an Open/Close pill (inspired by abdallaahmed.icu). A closed folder shows its first icons peeking out from inside it. Opening one turns it burgundy and its skill pills pop up above it. Only one is open at a time; the first starts open.
