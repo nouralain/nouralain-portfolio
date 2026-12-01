@@ -62,7 +62,7 @@ export function SelectedWork() {
                     src={`/projects/${p.slug}.webp`}
                     alt=""
                     fill
-                    sizes="400px"
+                    sizes="280px"
                     className="object-cover object-top"
                   />
                 </div>
