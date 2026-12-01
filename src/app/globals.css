@@ -172,3 +172,58 @@ html.theme-transition *::after {
 html[data-intro-seen] [data-intro-loader] {
   display: none;
 }
+
+/* ---------- Entrance animations ---------- */
+/* CSS, so they don't wait for JavaScript. */
+:root {
+  --intro-delay: 0.9s; /* keep in step with introDelay.ts */
+}
+html[data-intro-seen] {
+  --intro-delay: 0.1s;
+}
+
+/* Intro loader: letters rise (done by ~0.75s), panel leaves from 0.8s to 1.3s. */
+@keyframes intro-letter {
+  from { transform: translateY(110%); }
+}
+.intro-letter {
+  animation: intro-letter 0.35s cubic-bezier(0.22, 1, 0.36, 1) calc(0.05s + var(--i) * 0.03s) both;
+}
+@keyframes intro-exit {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+.intro-loader {
+  animation: intro-exit 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.8s forwards;
+}
+
+/* Hero entrance. --step staggers the items. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+/* No fade: the headline is painted from the first frame. */
+@keyframes slide-up {
+  from { transform: translateY(24px); }
+}
+.hero-rise,
+.hero-slide {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--intro-delay) + var(--step, 0) * 0.1s) both;
+}
+.hero-slide {
+  animation-name: slide-up;
+}
+
+/* Scroll reveal, driven by Reveal.tsx. */
+[data-reveal="hidden"] {
+  opacity: 0;
+}
+[data-reveal="shown"] {
+  animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) both;
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(32px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader { display: none; }
+  .hero-rise, .hero-slide { animation: none; }
+}

@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode, type Ref } from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -10,17 +9,44 @@ type RevealProps = {
   as?: "div" | "li" | "section";
 };
 
-/** Fades and slides children up the first time they scroll into view. */
+/**
+ * Fades and slides children up the first time they scroll into view. Content is
+ * visible by default: only elements still below the screen are hidden, so
+ * nothing disappears if JavaScript is slow or fails.
+ */
 export function Reveal({ children, className, delay = 0, as = "div" }: RevealProps) {
-  const reduce = useReducedMotion();
-  const Comp = motion[as];
+  const ref = useRef<HTMLElement>(null);
+  const Comp = as as "div";
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (el.dataset.reveal !== "hidden") {
+          // First report: hide only what's entirely below the screen.
+          if (entry.boundingClientRect.top > window.innerHeight) el.dataset.reveal = "hidden";
+          else observer.disconnect();
+        } else if (entry.isIntersecting) {
+          el.dataset.reveal = "shown";
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -80px 0px" },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      delete el.dataset.reveal;
+    };
+  }, []);
+
   return (
     <Comp
+      ref={ref as Ref<HTMLDivElement>}
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      style={{ "--reveal-delay": `${delay}s` } as CSSProperties}
     >
       {children}
     </Comp>

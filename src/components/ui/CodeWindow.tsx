@@ -3,7 +3,7 @@
 import { useInView, useReducedMotion } from "framer-motion";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { codeSnippet } from "@/data/site";
-import { introDelay } from "./IntroLoader";
+import { introDelay } from "./introDelay";
 
 type Token = { text: string; cls: string };
 
@@ -43,29 +43,40 @@ function renderTokens(tokens: Token[]) {
   ));
 }
 
+// The finished snippet never changes, so it's processed once, not on every keystroke.
+const fullLines = splitLines(tokenize(codeSnippet));
+
+/** Typing speed in milliseconds. */
+const CHAR_MS = 15;
+const NEWLINE_MS = 80;
+
 export function CodeWindow() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();
   const [count, setCount] = useState(0);
   const total = codeSnippet.length;
-  const shown = reduce ? total : count;
 
   useEffect(() => {
-    if (!inView || reduce) return;
+    if (!inView) return;
     let i = 0;
     let timer: number;
+    // Reduced motion shows everything at once. It's set here, after hydration,
+    // because the server can't know the preference and the first render must match.
+    if (reduce) {
+      timer = window.setTimeout(() => setCount(total), 0);
+      return () => window.clearTimeout(timer);
+    }
     const step = () => {
       i += 1;
       setCount(i);
-      if (i < total) timer = window.setTimeout(step, codeSnippet[i - 1] === "\n" ? 140 : 28);
+      if (i < total) timer = window.setTimeout(step, codeSnippet[i - 1] === "\n" ? NEWLINE_MS : CHAR_MS);
     };
     timer = window.setTimeout(step, introDelay() * 1000 + 200); // start after the intro loader
     return () => window.clearTimeout(timer);
   }, [inView, reduce, total]);
 
-  const fullLines = splitLines(tokenize(codeSnippet));
-  const typedLines = splitLines(tokenize(codeSnippet.slice(0, shown)));
+  const typedLines = splitLines(tokenize(codeSnippet.slice(0, count)));
   const caretLine = typedLines.length - 1;
 
   return (
@@ -82,6 +93,10 @@ export function CodeWindow() {
       {/* One row per line so line numbers stay aligned when long lines wrap on
           small screens. Each row holds an invisible copy of the full line to
           reserve its final height, so the box doesn't grow while typing. */}
+      {/* Without JavaScript nothing gets typed, so show the full copy instead. */}
+      <noscript>
+        <style>{`.code-full{visibility:visible}.caret{display:none}`}</style>
+      </noscript>
       <pre
         className="p-5 font-mono text-[12.5px] leading-6 sm:text-sm sm:leading-7"
         aria-label="TypeScript object describing Nour"
@@ -93,7 +108,7 @@ export function CodeWindow() {
                 {i + 1}
               </span>
               <span className="grid min-w-0 whitespace-pre-wrap break-words pl-[4ch] -indent-[4ch]">
-                <span className="invisible [grid-area:1/1]" aria-hidden="true">
+                <span className="code-full invisible [grid-area:1/1]" aria-hidden="true">
                   {renderTokens(full)}
                 </span>
                 <span className="[grid-area:1/1]">

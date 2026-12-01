@@ -41,8 +41,8 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before paint: skip the intro loader for the rest of the browser session.
-const introScript = `try{if(sessionStorage.getItem("intro-seen"))document.documentElement.setAttribute("data-intro-seen","")}catch(e){}`;
+// Runs before paint: show the intro loader once per browser session.
+const introScript = `try{if(sessionStorage.getItem("intro-seen"))document.documentElement.setAttribute("data-intro-seen","");else sessionStorage.setItem("intro-seen","1")}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
